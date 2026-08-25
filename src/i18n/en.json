@@ -1,0 +1,74 @@
+{
+  "nav": {
+    "home": "Home",
+    "give": "Give",
+    "groups": "Groups",
+    "checkin": "Check-In",
+    "signups": "Sign-Ups",
+    "login": "Log In"
+  },
+  "bibleVerse": {
+    "title": "Bible Verse of the Month",
+    "text": "\"God blesses those who hope in the Lord, whose trust is in him.\"",
+    "reference": "- Jeremiah 29:11"
+  },
+  "welcome": {
+    "title": "Welcome / Bienvenidos",
+    "subtitle": "We invite you to be part of our family",
+    "serviceTimes": "Service Times",
+    "sunday": {
+      "day": "Sunday / Domingo",
+      "time": "10:00 AM",
+      "label": "General Service / Servicio General"
+    },
+    "weekday": {
+      "days": "Monday - Friday / Lunes - Viernes",
+      "time": "6:00 AM",
+      "label": "Morning Prayer / Oración por la Mañana"
+    },
+    "tuesday": {
+      "day": "Tuesday / Martes",
+      "time": "7:00 PM",
+      "label": "General Prayer / Oración General"
+    },
+    "wednesday": {
+      "day": "Wednesday / Miércoles",
+      "time": "12:00 PM",
+      "label": "Women's Prayer / Oración de Damas"
+    }
+  },
+  "mission": {
+    "title": "Our Mission / Nuestra Misión",
+    "text": "To share the Gospel with every person, teaching that God's Word has power to transform lives."
+  },
+  "vision": {
+    "title": "Our Vision / Nuestra Visión",
+    "text": "To make God known, grow together, disciple believers, and serve our generation."
+  },
+  "serve": {
+    "title": "I would like to serve in a ministry",
+    "register": "Register"
+  },
+  "location": {
+    "title": "Visit Us / Visítanos",
+    "address": "280 N Mirage Ave, Lindsay, CA 93247",
+    "directions": "Get Directions",
+    "youtube": "Visit Our YouTube Channel",
+    "visitChannel": "Visitour Channel"
+  },
+  "newBelievers": {
+    "title": "New to Believers / Nuevos Creyentes",
+    "chirst": "I received Christ / Recibí a Jesús",
+    "first": "First Time / Primera Vez",
+    "prayer": "Need Prayer / ¿Necesita Oración?"
+  },
+  "footer": {
+    "churchName": "La Puerta Abierta Centro Cristiano",
+    "email": "contact@iglesialapuertaabierta.com",
+    "phone": "559-306-2278"
+  },
+  "legal": {
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy"
+  }
+}

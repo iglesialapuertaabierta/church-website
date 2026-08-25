@@ -1,0 +1,74 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "give": "Dar",
+    "groups": "Grupos",
+    "checkin": "Check-In",
+    "signups": "Inscripciones",
+    "login": "Iniciar Sesión"
+  },
+  "bibleVerse": {
+    "title": "Versículo Bíblico del Mes",
+    "text": "\"Porque yo sé los planes que tengo para ustedes —planes de bienaventuranza y no de calamidad, a fin de darles un futuro y una esperanza.\"",
+    "reference": "- Jeremías 29:11"
+  },
+  "welcome": {
+    "title": "Bienvenidos",
+    "subtitle": "Te invitamos a ser parte de nuestra familia",
+    "serviceTimes": "Horarios de Servicio",
+    "sunday": {
+      "day": "Domingo",
+      "time": "10:00 AM",
+      "label": "Servicio General"
+    },
+    "weekday": {
+      "days": "Lunes - Viernes",
+      "time": "6:00 AM",
+      "label": "Oración por la Mañana"
+    },
+    "tuesday": {
+      "day": "Martes",
+      "time": "7:00 PM",
+      "label": "Oración General"
+    },
+    "wednesday": {
+      "day": "Miércoles",
+      "time": "12:00 PM",
+      "label": "Oración de Damas"
+    }
+  },
+  "mission": {
+    "title": "Nuestra Misión",
+    "text": "Anunciar el evangelio a toda persona, enseñándoles que la palabra de Dios tiene poder para cambiar vidas."
+  },
+  "vision": {
+    "title": "Nuestra Visión",
+    "text": "Dar a conocer a Dios, crecer juntos, discipular a los creyentes, servir a nuestra generación."
+  },
+  "serve": {
+    "title": "Quiero Servir en un Ministerio",
+    "register": "Registrarse"
+  },
+  "location": {
+    "title": "Visítanos",
+    "address": "280 N Mirage Ave, Lindsay, CA 93247",
+    "directions": "Cómo Llegar",
+    "youtube": "Visita Nuestro Canal",
+    "visitChannel": "Visita nuestro canal"
+  },
+  "newBelievers": {
+    "title": "Nuevos Creyentes - Nuevos Creyentes",
+    "christ": "Recibí a Jesús",
+    "prayer": "¿Oración?",
+    "first": "Primera Vez"
+  },
+  "footer": {
+    "churchName": "La Puerta Abierta Centro Cristiano",
+    "email": "contact@iglesialapuertaabierta.com",
+    "phone": "(559) 306-2278"
+  },
+  "legal": {
+    "terms": "Términos de Servicio",
+    "privacy": "Política de Privacidad"
+  }
+}
