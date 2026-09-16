@@ -1,0 +1,68 @@
+---
+import '../global.css';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import BibleVerseSection from './BibleVerseSection.astro';
+import WelcomeGrid from './WelcomeGrid.astro';
+import MissionVision from './MissionVision.astro';
+import ConnectCards from './ConnectCards.astro';
+import ServiceCTA from './ServiceCTA.astro';
+import LocationSection from './LocationSection.astro';
+import Footer from './Footer.astro';
+import { getTranslations, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props as Props;
+const t = getTranslations(locale);
+
+// TODO(Sprint 3 deploy): replace with the real production domain.
+const site = 'https://iglesialapuertaabierta.com';
+const path = locale === 'en' ? '/en' : '/';
+const canonical = `${site}${path}`;
+const alternate = locale === 'en' ? site : `${site}/en`;
+const description = `${t.footer.churchName} — ${t.welcome.subtitle}. ${t.welcome.sunday.day} ${t.welcome.sunday.time}. ${t.location.address}.`;
+const title = `${t.footer.churchName} — ${t.welcome.title}`;
+---
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es" href={site} />
+    <link rel="alternate" hreflang="en" href={`${site}/en`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'es_ES'} />
+    <meta property="og:site_name" content={t.footer.churchName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:bg-[#f58712] focus:text-black focus:px-4 focus:py-2 focus:rounded-lg">
+      {locale === 'en' ? 'Skip to content' : 'Saltar al contenido'}
+    </a>
+    <Header locale={locale} />
+    <main id="main-content">
+      <Hero locale={locale} />
+      <BibleVerseSection locale={locale} />
+      <WelcomeGrid locale={locale} />
+      <MissionVision locale={locale} />
+      <ConnectCards locale={locale} />
+      <ServiceCTA locale={locale} />
+      <LocationSection locale={locale} />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

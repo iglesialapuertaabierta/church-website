@@ -43,7 +43,8 @@
   },
   "vision": {
     "title": "Nuestra Visión",
-    "text": "Dar a conocer a Dios, crecer juntos, discipular a los creyentes, servir a nuestra generación."
+    "text": "Dar a conocer a Dios, crecer juntos, discipular a los creyentes, servir a nuestra generación.",
+    "items": ["Anunciar", "Crecer", "Discipular", "Servir"]
   },
   "serve": {
     "title": "Quiero Servir en un Ministerio",
@@ -57,10 +58,27 @@
     "visitChannel": "Visita nuestro canal"
   },
   "newBelievers": {
-    "title": "Nuevos Creyentes - Nuevos Creyentes",
+    "title": "Nuevos Creyentes",
     "christ": "Recibí a Jesús",
-    "prayer": "¿Oración?",
+    "prayer": "¿Necesita Oración?",
     "first": "Primera Vez"
+  },
+  "hero": {
+    "title": "La Puerta Abierta Centro Cristiano",
+    "subtitle": "Un lugar para toda la familia",
+    "facebook": "Encuéntranos en Facebook",
+    "resources": "Boletines y Recursos"
+  },
+  "connect": {
+    "title": "Da Tu Próximo Paso",
+    "youtubeTitle": "YouTube",
+    "youtubeText": "Visita Nuestro Canal",
+    "jesusTitle": "Recibí a Jesús",
+    "jesusText": "Queremos celebrar contigo",
+    "firstTitle": "Primera Vez",
+    "firstText": "Planifica tu visita",
+    "prayerTitle": "¿Oración?",
+    "prayerText": "Queremos orar por ti"
   },
   "footer": {
     "churchName": "La Puerta Abierta Centro Cristiano",

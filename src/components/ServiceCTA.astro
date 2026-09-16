@@ -1,0 +1,19 @@
+---
+import { getTranslations, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props as Props;
+const t = getTranslations(locale);
+---
+
+<section class="py-20 bg-[#eee] border-t border-b border-[#f58712]/20">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+    <h2 class="text-3xl font-bold text-black mb-12">{t.serve.title}</h2>
+    <a href="https://lapuertaabiertacentrocristiano.churchcenter.com/people/forms/999274" target="_blank" rel="noopener noreferrer" class="btn-primary inline-block text-xl">
+      {t.serve.register}
+    </a>
+  </div>
+</section>

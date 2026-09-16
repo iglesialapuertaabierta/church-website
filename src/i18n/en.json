@@ -38,12 +38,13 @@
     }
   },
   "mission": {
-    "title": "Our Mission / Nuestra Misión",
-    "text": "To share the Gospel with every person, teaching that God's Word has power to transform lives."
+    "title": "Mission",
+    "text": "Proclaim Jesus to all people, teaching them that the Word of God has power to change lives."
   },
   "vision": {
-    "title": "Our Vision / Nuestra Visión",
-    "text": "To make God known, grow together, disciple believers, and serve our generation."
+    "title": "Vision",
+    "text": "To make God known, grow together, disciple believers, and serve our generation.",
+    "items": ["Announce", "Grow", "Disciple", "Serve"]
   },
   "serve": {
     "title": "I would like to serve in a ministry",
@@ -54,13 +55,30 @@
     "address": "280 N Mirage Ave, Lindsay, CA 93247",
     "directions": "Get Directions",
     "youtube": "Visit Our YouTube Channel",
-    "visitChannel": "Visitour Channel"
+    "visitChannel": "Visit our channel"
   },
   "newBelievers": {
-    "title": "New to Believers / Nuevos Creyentes",
-    "chirst": "I received Christ / Recibí a Jesús",
+    "title": "New Believers / Nuevos Creyentes",
+    "christ": "I received Christ / Recibí a Jesús",
     "first": "First Time / Primera Vez",
     "prayer": "Need Prayer / ¿Necesita Oración?"
+  },
+  "hero": {
+    "title": "La Puerta Abierta Centro Cristiano",
+    "subtitle": "A place for the whole family — Un lugar para toda la familia",
+    "facebook": "Find us on Facebook",
+    "resources": "Bulletins & Resources"
+  },
+  "connect": {
+    "title": "Take Your Next Step",
+    "youtubeTitle": "YouTube",
+    "youtubeText": "Visit Our Channel",
+    "jesusTitle": "I Received Jesus",
+    "jesusText": "Let us celebrate with you",
+    "firstTitle": "First Time",
+    "firstText": "Plan your visit",
+    "prayerTitle": "Need Prayer?",
+    "prayerText": "We want to pray for you"
   },
   "footer": {
     "churchName": "La Puerta Abierta Centro Cristiano",

@@ -1,0 +1,45 @@
+---
+import { getTranslations, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props as Props;
+const t = getTranslations(locale);
+const services = [t.welcome.sunday, t.welcome.weekday, t.welcome.tuesday, t.welcome.wednesday];
+---
+
+<section class="py-16 bg-[#f3f3f3]">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <!-- Left Column: Image Placeholder (Sprint 3: replace with real photo) -->
+      <div class="md:order-first">
+        <div class="w-full h-64 sm:h-96 bg-gray-200 rounded-xl shadow-lg flex items-center justify-center">
+          <p class="text-gray-600 italic">📸 Placeholder for Image (e.g., worship service photo)</p>
+        </div>
+      </div>
+
+      <!-- Right Column: Content -->
+      <div class="text-center md:text-left">
+        <h2 class="text-3xl font-bold text-[#f58712] mb-4">{t.welcome.title}</h2>
+        <p class="text-xl text-[#252525] mb-6">{t.welcome.subtitle}</p>
+
+        <div class="mb-8">
+          <h3 class="text-2xl font-semibold mb-3 text-black">{t.welcome.serviceTimes}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {services.map((s) => (
+              <div class="bg-white p-4 rounded-lg shadow-md border-l-4 border-[#f58712]">
+                <p class="text-[#252525] font-semibold flex justify-between items-center gap-2">
+                  {'day' in s ? (s as { day: string }).day : (s as { days: string }).days}
+                  <span class="text-lg text-[#f58712]">{s.time}</span>
+                </p>
+                <p class="text-[#252525]/80 text-sm mt-1">{s.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

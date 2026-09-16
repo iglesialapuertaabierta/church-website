@@ -1,1 +1,46 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-brand-orange: #f58712;
+  --color-brand-orange-light: #f9a44a;
+  --color-brand-orange-dark: #d66f00;
+  --color-brand-black: #000000;
+  --color-brand-dark-gray: #252525;
+  --color-brand-white: #ffffff;
+  --color-brand-light-gray: #f3f3f3;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom utility classes */
+.btn-primary {
+  @apply bg-brand-orange text-brand-black font-semibold px-6 py-3 rounded-lg 
+         hover:bg-brand-orange-dark transition-colors duration-200;
+}
+
+.btn-outline {
+  @apply border-2 border-brand-orange text-brand-orange font-semibold px-6 py-3 
+         rounded-lg hover:bg-brand-orange hover:text-brand-black 
+         transition-colors duration-200;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Visible keyboard focus (a11y) */
+:where(a, button, summary):focus-visible {
+  outline: 3px solid #f58712;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Fade in animation */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}

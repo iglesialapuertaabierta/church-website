@@ -1,0 +1,33 @@
+---
+import { getTranslations, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props as Props;
+const t = getTranslations(locale);
+---
+
+<section class="py-20 bg-white" aria-labelledby="mission-heading">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid md:grid-cols-2 gap-12">
+      <!-- Mission Card -->
+      <div class="p-8 bg-[#f9f9f9] rounded-xl shadow-xl border-t-4 border-[#f58712]/70">
+        <h2 id="mission-heading" class="text-2xl font-bold text-[#f58712] mb-4">{t.mission.title}</h2>
+        <p class="text-xl text-[#252525] leading-relaxed">{t.mission.text}</p>
+      </div>
+
+      <!-- Vision Card -->
+      <div class="p-8 bg-[#f9f9f9] rounded-xl shadow-xl border-t-4 border-[#f58712]/70">
+        <h2 class="text-2xl font-bold text-[#f58712] mb-4">{t.vision.title}</h2>
+        <p class="text-lg text-[#252525] leading-relaxed mb-4">{t.vision.text}</p>
+        <ul class="flex flex-wrap gap-2">
+          {t.vision.items.map((item) => (
+            <li class="bg-[#f58712]/10 text-[#252525] font-semibold px-3 py-1 rounded-full text-sm">{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

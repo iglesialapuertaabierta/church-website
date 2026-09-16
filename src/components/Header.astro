@@ -1,0 +1,76 @@
+---
+import { getTranslations, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props as Props;
+const t = getTranslations(locale);
+const homeHref = locale === 'en' ? '/en' : '/';
+const toggleHref = locale === 'en' ? '/' : '/en';
+const toggleLabel = locale === 'en' ? 'ES' : 'EN';
+---
+
+<header class="bg-black sticky top-0 z-50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <!-- Logo -->
+    <a href={homeHref} class="flex items-center gap-2 text-white font-bold text-lg sm:text-xl leading-tight">
+      <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="15" y="25" width="70" height="65" rx="4" fill="#f58712"></rect>
+        <rect x="30" y="40" width="40" height="50" rx="2" fill="#000"></rect>
+      </svg>
+      <span class="hidden sm:inline">La Puerta Abierta</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav aria-label="Primary" class="hidden md:flex items-center gap-6 lg:gap-8">
+      <a href={homeHref} class="text-white/80 hover:text-[#f58712] transition-colors text-sm font-medium uppercase tracking-wide">
+        {t.nav.home}
+      </a>
+      <a href="https://lapuertaabiertacentrocristiano.churchcenter.com/giving" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-[#f58712] transition-colors text-sm font-medium uppercase tracking-wide">
+        {t.nav.give}
+      </a>
+      <a href="https://lapuertaabiertacentrocristiano.churchcenter.com/groups" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-[#f58712] transition-colors text-sm font-medium uppercase tracking-wide">
+        {t.nav.groups}
+      </a>
+      <a href="https://lapuertaabiertacentrocristiano.churchcenter.com/check-ins" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-[#f58712] transition-colors text-sm font-medium uppercase tracking-wide">
+        {t.nav.checkin}
+      </a>
+      <a href="https://lapuertaabiertacentrocristiano.churchcenter.com/registrations" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-[#f58712] transition-colors text-sm font-medium uppercase tracking-wide">
+        {t.nav.signups}
+      </a>
+      <a href="https://lapuertaabiertacentrocristiano.churchcenter.com/login" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-[#f58712] transition-colors text-sm font-medium uppercase tracking-wide">
+        {t.nav.login}
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <!-- Language Toggle -->
+      <div class="flex border border-white/30 rounded-full overflow-hidden text-xs font-medium">
+        <a href={toggleHref} class="bg-[#f58712] text-black px-3 py-1">
+          {toggleLabel}
+        </a>
+      </div>
+
+      <!-- Mobile Menu (details/summary, no JS) -->
+      <details class="md:hidden relative">
+        <summary class="text-white cursor-pointer list-none p-2" aria-label="Toggle menu">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </summary>
+        <nav class="absolute right-0 top-12 w-56 bg-black border border-white/10 rounded-lg p-4 flex flex-col gap-1">
+          <a href={homeHref} class="text-white/90 hover:text-[#f58712] text-sm font-medium uppercase tracking-wide py-2 border-b border-white/10">{t.nav.home}</a>
+          <a href="https://lapuertaabiertacentrocristiano.churchcenter.com/giving" target="_blank" rel="noopener noreferrer" class="text-white/90 hover:text-[#f58712] text-sm font-medium uppercase tracking-wide py-2 border-b border-white/10">{t.nav.give}</a>
+          <a href="https://lapuertaabiertacentrocristiano.churchcenter.com/groups" target="_blank" rel="noopener noreferrer" class="text-white/90 hover:text-[#f58712] text-sm font-medium uppercase tracking-wide py-2 border-b border-white/10">{t.nav.groups}</a>
+          <a href="https://lapuertaabiertacentrocristiano.churchcenter.com/check-ins" target="_blank" rel="noopener noreferrer" class="text-white/90 hover:text-[#f58712] text-sm font-medium uppercase tracking-wide py-2 border-b border-white/10">{t.nav.checkin}</a>
+          <a href="https://lapuertaabiertacentrocristiano.churchcenter.com/registrations" target="_blank" rel="noopener noreferrer" class="text-white/90 hover:text-[#f58712] text-sm font-medium uppercase tracking-wide py-2 border-b border-white/10">{t.nav.signups}</a>
+          <a href="https://lapuertaabiertacentrocristiano.churchcenter.com/login" target="_blank" rel="noopener noreferrer" class="mt-2 bg-[#f58712] text-black text-center font-semibold py-2 rounded-lg">{t.nav.login}</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

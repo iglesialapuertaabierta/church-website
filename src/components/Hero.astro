@@ -1,0 +1,32 @@
+---
+import { getTranslations, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props as Props;
+const t = getTranslations(locale);
+const homeHref = locale === 'en' ? '/en' : '/';
+---
+
+<section class="bg-black text-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 text-center">
+    <p class="text-sm font-semibold uppercase tracking-widest text-[#f58712] mb-4">Lindsay, CA</p>
+    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-4">{t.hero.title}</h1>
+    <p class="text-xl text-white/80 mb-8">{t.hero.subtitle}</p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <a href="https://www.facebook.com/p/Iglesia-La-Puerta-Abierta-100067327062089/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        {t.hero.facebook}
+      </a>
+      <a href="https://drive.google.com/drive/folders/1MdtNbvR_q59ww58p2kUzqrWbJvUCx_tY?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-outline !text-white border-white/40 hover:!bg-white hover:!text-black">
+        {t.hero.resources}
+      </a>
+    </div>
+    <p class="mt-6 text-sm text-white/50">
+      <a href={homeHref} class="underline hover:text-[#f58712]">{t.welcome.sunday.day} {t.welcome.sunday.time}</a>
+      {' · '}
+      {t.location.address}
+    </p>
+  </div>
+</section>
