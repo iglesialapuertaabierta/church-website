@@ -50,6 +50,16 @@
     "title": "Quiero Servir en un Ministerio",
     "register": "Registrarse"
   },
+  "ministries": {
+    "title": "Nuestros Ministerios",
+    "subtitle": "Encuentra tu lugar para crecer y servir",
+    "join": "Únete a un ministerio",
+    "items": [
+      { "name": "Alabanza", "desc": "Equipo de música y alabanza" },
+      { "name": "Niños", "desc": "Ministerio de niños" },
+      { "name": "Jóvenes", "desc": "Ministerio de jóvenes" }
+    ]
+  },
   "location": {
     "title": "Visítanos",
     "address": "280 N Mirage Ave, Lindsay, CA 93247",

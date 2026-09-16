@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main, Stable, Testing, Edge]
+  pull_request:
+    branches: [main, Stable]
+
+jobs:
+  check-build-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm run verify

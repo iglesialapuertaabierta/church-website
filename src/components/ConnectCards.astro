@@ -1,5 +1,6 @@
 ---
 import { getTranslations, type Locale } from '../lib/i18n';
+import Icon, { type IconName } from './Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -8,30 +9,30 @@ interface Props {
 const { locale } = Astro.props as Props;
 const t = getTranslations(locale);
 
-const cards = [
+const cards: { title: string; text: string; href: string; icon: IconName }[] = [
   {
     title: t.connect.youtubeTitle,
     text: t.connect.youtubeText,
     href: 'https://www.youtube.com/@IglesiaLaPuertaAbierta/streams',
-    icon: '▶',
+    icon: 'youtube',
   },
   {
     title: t.connect.jesusTitle,
     text: t.connect.jesusText,
     href: 'https://lapuertaabiertacentrocristiano.churchcenter.com/people/forms/680663',
-    icon: '✝',
+    icon: 'cross',
   },
   {
     title: t.connect.firstTitle,
     text: t.connect.firstText,
     href: 'https://lapuertaabiertacentrocristiano.churchcenter.com/people/forms/597514',
-    icon: '👋',
+    icon: 'hand',
   },
   {
     title: t.connect.prayerTitle,
     text: t.connect.prayerText,
     href: 'https://lapuertaabiertacentrocristiano.churchcenter.com/people/forms/597506',
-    icon: '🙏',
+    icon: 'heart-handshake',
   },
 ];
 ---
@@ -42,7 +43,7 @@ const cards = [
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {cards.map((c) => (
         <a href={c.href} target="_blank" rel="noopener noreferrer" class="bg-white p-6 rounded-xl shadow-md border-t-4 border-[#f58712] hover:shadow-xl hover:-translate-y-1 transition-all text-center">
-          <div class="text-4xl mb-3" aria-hidden="true">{c.icon}</div>
+          <Icon name={c.icon} size={36} class="mx-auto mb-3 text-[#f58712]" />
           <h3 class="text-xl font-bold text-black mb-1">{c.title}</h3>
           <p class="text-[#252525]/80 text-sm">{c.text}</p>
         </a>

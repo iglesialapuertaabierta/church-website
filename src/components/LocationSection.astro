@@ -1,5 +1,6 @@
 ---
 import { getTranslations, type Locale } from '../lib/i18n';
+import Icon from './Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -14,16 +15,17 @@ const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIC
   <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-8 items-start">
     <div>
       <h2 class="text-3xl font-bold text-[#f58712] mb-4">{t.location.title}</h2>
-      <p class="text-lg text-[#252525] mb-2">📍 {t.location.address}</p>
-      <p class="text-lg text-[#252525] mb-6">📞 {t.footer.phone}</p>
+      <p class="text-lg text-[#252525] mb-2 flex items-center gap-2"><Icon name="map-pin" size={20} class="shrink-0 text-[#f58712]" /> {t.location.address}</p>
+      <p class="text-lg text-[#252525] mb-6 flex items-center gap-2"><Icon name="phone" size={20} class="shrink-0 text-[#f58712]" /> {t.footer.phone}</p>
       <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="btn-primary inline-block">
         {t.location.directions}
       </a>
     </div>
 
     <aside class="p-6 bg-white rounded-lg shadow-lg border border-gray-100">
-      <div class="w-full h-56 bg-gray-200 rounded-lg mb-4 flex items-center justify-center">
-        <p class="text-gray-600 italic">🗺️ Map placeholder (Sprint 3: embed)</p>
+      <div class="w-full h-56 bg-gray-200 rounded-lg mb-4 flex flex-col items-center justify-center gap-2">
+        <Icon name="map-pin" size={32} class="text-gray-400" />
+        <p class="text-gray-600 italic">Map placeholder (Sprint 3: embed)</p>
       </div>
       <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class="inline-block text-lg font-semibold text-[#f58712] hover:text-[#d66f00]">
         {t.location.directions}

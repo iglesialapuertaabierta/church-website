@@ -1,5 +1,6 @@
 ---
 import { getTranslations, type Locale } from '../lib/i18n';
+import Icon from './Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -16,10 +17,12 @@ const homeHref = locale === 'en' ? '/en' : '/';
     <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-4">{t.hero.title}</h1>
     <p class="text-xl text-white/80 mb-8">{t.hero.subtitle}</p>
     <div class="flex flex-wrap justify-center gap-3">
-      <a href="https://www.facebook.com/p/Iglesia-La-Puerta-Abierta-100067327062089/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+      <a href="https://www.facebook.com/p/Iglesia-La-Puerta-Abierta-100067327062089/" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2">
+        <Icon name="facebook" size={20} />
         {t.hero.facebook}
       </a>
-      <a href="https://drive.google.com/drive/folders/1MdtNbvR_q59ww58p2kUzqrWbJvUCx_tY?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-outline !text-white border-white/40 hover:!bg-white hover:!text-black">
+      <a href="https://drive.google.com/drive/folders/1MdtNbvR_q59ww58p2kUzqrWbJvUCx_tY?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-outline !text-white border-white/40 hover:!bg-white hover:!text-black inline-flex items-center gap-2">
+        <Icon name="file-text" size={20} />
         {t.hero.resources}
       </a>
     </div>

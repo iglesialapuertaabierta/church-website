@@ -27,8 +27,26 @@ Scope: no new content, only fix blockers.
 - Media: photo/map/QR stay as labeled placeholders (Sprint 3 future swap, no code change needed) — DEFERRED per request
 - Verify: `npm run build` → 3 pages (`/`, `/en`, `/404`), canonical/OG/hreflang/skip-link/copyright all present on both locales — DONE
 
+## Sprint 4 — Maintenance & cleanup — DONE 2026-09-16
+- `npm run check` (`@astrojs/check` + `typescript` devDeps): fixed 2 errors (`entry.body` possibly undefined in `BibleVerseSection.astro`, unused `alternate` in `HomePage.astro`) → 0 errors — DONE
+- `npm run verify` (`scripts/verify.mjs`): asserts both locales contain all 9 Church Center links, SEO tags, per-locale verse refs, 404, robots/sitemap — passing — DONE
+- CI: `.github/workflows/ci.yml` (`npm ci` → `check` → `build` → `verify`); no remote configured yet, activates on push to GitHub — DONE
+- Perf audit: `dist/` 56.9 KB total, zero client JS, 1 shared CSS (22.4 KB), no images — baseline recorded in `docs/MAINTENANCE.md` — DONE
+- Cleanup: no `DS_Store`/`dist`/`.astro`/`node_modules` tracked (all gitignored); `.npmrc` env tweak kept out of commits — DONE
+- Docs: new `docs/MAINTENANCE.md` (commands, branch protections, monthly verse rotation, deploy checklist) — DONE
+
+## Sprint 6 — Final hardening + Ministries section — DONE 2026-09-16
+- New `Ministries.astro` (Worship/Alabanza, Kids/Niños, Youth/Jóvenes + join CTA → serve form 999274), i18n-driven, wired between MissionVision and ConnectCards; 3 new Lucide icons (`music`, `baby`, `users`); ministry names are placeholders — confirm with church (TODO in code) — DONE
+- Hardening: EN locale now pure English (was mixed "Sunday / Domingo" mashups; unified phone format); fixed EN verse fallback (was misattributed paraphrase); all 20 external links audited for `target/rel`; footer `h4` → `h3` (clean h1–h3 hierarchy) — DONE
+- `verify.mjs` extended: exact h1 count, zero h4, 8 banned emojis per page, 5 ministries strings per locale — passing — DONE
+
+## Sprint 5 — Lucide icon set — DONE 2026-09-16
+- Selected Lucide (ISC, https://lucide.dev) — has church-domain icons (`cross`, `heart-handshake`), matches outline aesthetic
+- New `src/components/Icon.astro`: 10 verified icons (`map-pin`, `phone`, `clock`, `youtube`, `facebook`, `cross`, `hand`, `heart-handshake`, `book-open`, `file-text`), path data copied verbatim from official `lucide-static`, allowlist-only + `aria-hidden`, zero client JS — DONE
+- Replaced all 8 emojis: ConnectCards (4 card icons) · Location (address/phone/map-pin placeholder) · Footer (phone) · Hero (FB/resources buttons) · WelcomeGrid (service-time clocks) · BibleVerse (`book-open` eyebrow) — DONE
+- Verify: 16 inline SVGs/page, 0 emojis, 0 `<script>`, `check` 0 errors, `verify` passing — DONE
+
 ## Branch / milestone check 2026-09-16
-- `main`: commits `24f3756` (i18n + Tailwind), `3770dce` (scaffold). HEAD.
-- `Edge`, `Stable`, `Testing`: identical, behind `main` — missing `src/i18n/*.json` (74 lines each) and `src/global.css` theme. Do not deploy from them until rebased.
-- Working tree (uncommitted): `.npmrc` cache path tweak, `astro ^7.1.0 → ^7.2.7`, `src/global.css` theme, `src/i18n/en.json` mission/vision reword, new untracked `src/components/` (7 files), `src/lib/`.
-- No tags, no CI, no deploy config found.
+- `main`: `72467dd` (Sprints 1-3) on top of `24f3756` + `3770dce`.
+- `Edge`, `Stable`, `Testing`: fast-forwarded to `main` after Sprint 3.
+- Uncommitted: Sprints 4–6 + guidelines — to be committed to `Stable`.

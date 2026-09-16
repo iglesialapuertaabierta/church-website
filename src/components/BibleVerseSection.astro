@@ -1,6 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import { getTranslations, type Locale } from '../lib/i18n';
+import Icon from './Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -13,9 +14,9 @@ let verseText = t.bibleVerse.text;
 let verseRef = t.bibleVerse.reference;
 try {
   const entry = await getEntry('bible-verses', `2026-09-${locale}`);
-  if (entry) {
-    verseText = `"${entry.body.trim().replace(/^"|"$/g, '')}"`;
-    if (!verseText.startsWith('"')) verseText = `"${entry.body.trim()}"`;
+  if (entry?.body) {
+    const body = entry.body.trim();
+    verseText = body.startsWith('"') ? body : `"${body}"`;
     verseRef = `- ${entry.data.reference}`;
   }
 } catch {
@@ -25,6 +26,7 @@ try {
 
 <section class="py-24 bg-gradient-to-r from-[#f58712] via-[#f5d642] to-[#f58712]/90 shadow-inner">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+    <Icon name="book-open" size={28} class="mx-auto mb-4 text-black/70" />
     <h2 class="text-sm font-semibold uppercase tracking-wider text-black mb-4">{t.bibleVerse.title}</h2>
     <blockquote class="text-4xl sm:text-6xl font-serif italic text-black mb-4 tracking-tighter">
       {verseText}

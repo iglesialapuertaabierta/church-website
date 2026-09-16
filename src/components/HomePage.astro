@@ -5,6 +5,7 @@ import Hero from './Hero.astro';
 import BibleVerseSection from './BibleVerseSection.astro';
 import WelcomeGrid from './WelcomeGrid.astro';
 import MissionVision from './MissionVision.astro';
+import Ministries from './Ministries.astro';
 import ConnectCards from './ConnectCards.astro';
 import ServiceCTA from './ServiceCTA.astro';
 import LocationSection from './LocationSection.astro';
@@ -22,7 +23,6 @@ const t = getTranslations(locale);
 const site = 'https://iglesialapuertaabierta.com';
 const path = locale === 'en' ? '/en' : '/';
 const canonical = `${site}${path}`;
-const alternate = locale === 'en' ? site : `${site}/en`;
 const description = `${t.footer.churchName} — ${t.welcome.subtitle}. ${t.welcome.sunday.day} ${t.welcome.sunday.time}. ${t.location.address}.`;
 const title = `${t.footer.churchName} — ${t.welcome.title}`;
 ---
@@ -59,6 +59,7 @@ const title = `${t.footer.churchName} — ${t.welcome.title}`;
       <BibleVerseSection locale={locale} />
       <WelcomeGrid locale={locale} />
       <MissionVision locale={locale} />
+      <Ministries locale={locale} />
       <ConnectCards locale={locale} />
       <ServiceCTA locale={locale} />
       <LocationSection locale={locale} />

@@ -1,5 +1,6 @@
 ---
 import { getTranslations, type Locale } from '../lib/i18n';
+import Icon from './Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -17,12 +18,12 @@ const year = new Date().getFullYear();
     <div class="col-span-1 sm:col-span-2 lg:col-span-1">
       <div class="text-2xl font-bold text-[#f58712] mb-2">{t.footer.churchName}</div>
       <p class="text-white/80 mb-4">{t.footer.email}</p>
-      <a href={phoneHref} class="text-white/80 hover:text-[#f58712] transition-colors">📞 {t.footer.phone}</a>
+      <a href={phoneHref} class="text-white/80 hover:text-[#f58712] transition-colors inline-flex items-center gap-2"><Icon name="phone" size={16} /> {t.footer.phone}</a>
     </div>
 
     <!-- Col 2: Legal Links -->
     <div>
-      <h4 class="font-semibold text-[#f58712] mb-3">{t.legal.terms} &amp; {t.legal.privacy}</h4>
+      <h3 class="font-semibold text-[#f58712] mb-3">{t.legal.terms} &amp; {t.legal.privacy}</h3>
       <ul class="space-y-2">
         <li><a href="https://planning.center/privacy/" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-[#f58712] transition-colors">{t.legal.privacy}</a></li>
         <li><a href="https://planning.center/terms/" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-[#f58712] transition-colors">{t.legal.terms}</a></li>
@@ -31,14 +32,14 @@ const year = new Date().getFullYear();
 
     <!-- Col 3: Contact Info -->
     <div>
-      <h4 class="font-semibold text-[#f58712] mb-3">{t.location.title}</h4>
+      <h3 class="font-semibold text-[#f58712] mb-3">{t.location.title}</h3>
       <p class="text-white/80">{t.location.address}</p>
       <p class="text-white/50 mt-1">{t.footer.phone}</p>
     </div>
 
     <!-- Col 4: Social Links -->
     <div>
-      <h4 class="font-semibold mb-3">Follow Us</h4>
+      <h3 class="font-semibold mb-3">Follow Us</h3>
       <div class="flex gap-4">
         <a href="https://www.facebook.com/p/Iglesia-La-Puerta-Abierta-100067327062089/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="text-white/80 hover:text-[#f58712]">Facebook</a>
         <a href="https://www.youtube.com/@IglesiaLaPuertaAbierta/streams" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="text-white/80 hover:text-[#f58712]">YouTube</a>

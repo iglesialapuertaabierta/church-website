@@ -9,32 +9,32 @@
   },
   "bibleVerse": {
     "title": "Bible Verse of the Month",
-    "text": "\"God blesses those who hope in the Lord, whose trust is in him.\"",
+    "text": "\"For I know the plans I have for you — plans to prosper you and not to harm you, plans to give you hope and a future.\"",
     "reference": "- Jeremiah 29:11"
   },
   "welcome": {
-    "title": "Welcome / Bienvenidos",
+    "title": "Welcome",
     "subtitle": "We invite you to be part of our family",
     "serviceTimes": "Service Times",
     "sunday": {
-      "day": "Sunday / Domingo",
+      "day": "Sunday",
       "time": "10:00 AM",
-      "label": "General Service / Servicio General"
+      "label": "General Service"
     },
     "weekday": {
-      "days": "Monday - Friday / Lunes - Viernes",
+      "days": "Monday - Friday",
       "time": "6:00 AM",
-      "label": "Morning Prayer / Oración por la Mañana"
+      "label": "Morning Prayer"
     },
     "tuesday": {
-      "day": "Tuesday / Martes",
+      "day": "Tuesday",
       "time": "7:00 PM",
-      "label": "General Prayer / Oración General"
+      "label": "General Prayer"
     },
     "wednesday": {
-      "day": "Wednesday / Miércoles",
+      "day": "Wednesday",
       "time": "12:00 PM",
-      "label": "Women's Prayer / Oración de Damas"
+      "label": "Women's Prayer"
     }
   },
   "mission": {
@@ -50,22 +50,32 @@
     "title": "I would like to serve in a ministry",
     "register": "Register"
   },
+  "ministries": {
+    "title": "Our Ministries",
+    "subtitle": "Find your place to grow and serve",
+    "join": "Join a ministry",
+    "items": [
+      { "name": "Worship", "desc": "Music and praise team" },
+      { "name": "Kids", "desc": "Children's ministry" },
+      { "name": "Youth", "desc": "Young people's ministry" }
+    ]
+  },
   "location": {
-    "title": "Visit Us / Visítanos",
+    "title": "Visit Us",
     "address": "280 N Mirage Ave, Lindsay, CA 93247",
     "directions": "Get Directions",
     "youtube": "Visit Our YouTube Channel",
     "visitChannel": "Visit our channel"
   },
   "newBelievers": {
-    "title": "New Believers / Nuevos Creyentes",
-    "christ": "I received Christ / Recibí a Jesús",
-    "first": "First Time / Primera Vez",
-    "prayer": "Need Prayer / ¿Necesita Oración?"
+    "title": "New Believers",
+    "christ": "I received Christ",
+    "first": "First Time",
+    "prayer": "Need Prayer?"
   },
   "hero": {
     "title": "La Puerta Abierta Centro Cristiano",
-    "subtitle": "A place for the whole family — Un lugar para toda la familia",
+    "subtitle": "A place for the whole family",
     "facebook": "Find us on Facebook",
     "resources": "Bulletins & Resources"
   },
@@ -83,7 +93,7 @@
   "footer": {
     "churchName": "La Puerta Abierta Centro Cristiano",
     "email": "contact@iglesialapuertaabierta.com",
-    "phone": "559-306-2278"
+    "phone": "(559) 306-2278"
   },
   "legal": {
     "terms": "Terms of Service",

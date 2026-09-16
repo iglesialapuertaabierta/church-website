@@ -1,6 +1,31 @@
 # Changelog
 
-## Unreleased (working tree, 2026-09-16)
+## Unreleased (Sprint 6 hardening + ministries, 2026-09-16 — target: Stable)
+### Added
+- `src/components/Ministries.astro` + `ministries` i18n keys (EN/ES); icons `music`, `baby`, `users` in `Icon.astro`
+### Changed
+- EN locale now pure English (service times, location, newBelievers, hero subtitle); unified phone format; corrected EN verse fallback text
+- Footer headings `h4` → `h3`
+- `scripts/verify.mjs`: exact h1 count, zero-h4, banned-emoji, and ministries assertions
+### Notes
+- Ministry names are placeholders — confirm with church before announcing.
+### Added
+- `src/components/Icon.astro`: 10 Lucide icons (ISC), allowlist component (`IconName` type exported)
+### Changed
+- Replaced all emojis with Lucide icons in ConnectCards, LocationSection, Footer, Hero, WelcomeGrid, BibleVerseSection
+### Notes
+- 16 inline SVGs/page, still zero client JS.
+
+## Unreleased (Sprint 4, 2026-09-16)
+### Added
+- `npm run check` (`@astrojs/check`, `typescript` devDeps), `npm run verify` (`scripts/verify.mjs`), `.github/workflows/ci.yml`, `docs/MAINTENANCE.md`
+### Fixed
+- `BibleVerseSection.astro`: guard `entry?.body` (2 `astro check` errors → 0)
+- `HomePage.astro`: remove unused `alternate` variable
+### Notes
+- Perf baseline: `dist/` 56.9 KB, zero client JS. No remote configured — CI activates on first push to GitHub.
+
+## 72467dd — Add bilingual routes, verse collection, SEO and a11y polish (Sprints 1-3)
 Documenting `git status` + `git diff` on `main` (`24f3756`):
 
 ### Changed
