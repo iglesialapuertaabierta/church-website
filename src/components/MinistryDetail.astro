@@ -1,0 +1,76 @@
+---
+import PageShell from './PageShell.astro';
+import Icon, { type IconName } from './Icon.astro';
+import { getTranslations, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  slug: string;
+  altHref: string;
+  backHref: string;
+}
+
+const { locale, slug, altHref, backHref } = Astro.props as Props;
+const t = getTranslations(locale);
+
+const index = t.ministries.items.findIndex((m) => m.slug === slug);
+// TODO: replace placeholder detail content with real ministry info.
+const ministry = index >= 0 ? t.ministries.items[index] : t.ministries.items[0];
+const icons: IconName[] = [
+  'hand',
+  'video',
+  'music',
+  'baby',
+  'wrench',
+  'leaf',
+  'globe',
+  'users',
+  'heart-handshake',
+  'calendar',
+  'plus',
+];
+const icon = icons[index >= 0 ? index : 0];
+const serveHref =
+  'https://lapuertaabiertacentrocristiano.churchcenter.com/people/forms/999274';
+---
+<PageShell
+  locale={locale}
+  page="ministries"
+  title={ministry.name}
+  description={`${ministry.name} — ${ministry.desc}`}
+  toggleHref={altHref}
+>
+  <section class="bg-black text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-20 text-center">
+      <Icon name={icon} size={48} class="mx-auto mb-4 text-white" />
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">{ministry.name}</h1>
+      <p class="text-xl text-white/80">{ministry.desc}</p>
+    </div>
+  </section>
+  <section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 grid gap-10">
+      <div>
+        <h2 class="text-2xl font-bold text-black mb-2">{t.ministries.detail.about}</h2>
+        <p class="text-lg text-[#252525]">{ministry.desc} — {t.ministries.detail.leaderText}</p>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-6">
+        <div class="p-6 bg-[#f9f9f9] rounded-xl shadow-xl">
+          <h2 class="text-xl font-bold text-black mb-2">{t.ministries.detail.schedule}</h2>
+          <p class="text-[#252525]/80">{t.ministries.detail.scheduleText}</p>
+        </div>
+        <div class="p-6 bg-[#f9f9f9] rounded-xl shadow-xl">
+          <h2 class="text-xl font-bold text-black mb-2">{t.ministries.detail.leader}</h2>
+          <p class="text-[#252525]/80">{t.ministries.detail.leaderText}</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href={serveHref} target="_blank" rel="noopener noreferrer" class="btn-primary">
+          {t.ministries.join}
+        </a>
+        <a href={backHref} class="btn-outline">
+          {t.ministries.detail.back}
+        </a>
+      </div>
+    </div>
+  </section>
+</PageShell>

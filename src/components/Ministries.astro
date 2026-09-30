@@ -9,28 +9,47 @@ interface Props {
 const { locale } = Astro.props as Props;
 const t = getTranslations(locale);
 
-// TODO: confirm ministry names with the church — placeholders for now.
+// Placeholder list — mirrors the serve-interest options (Church Center form
+// 999274 should offer the same choices). Confirm names with the church.
 // Icon order must match t.ministries.items order.
-const icons: IconName[] = ['music', 'baby', 'users'];
+const icons: IconName[] = [
+  'hand',
+  'video',
+  'music',
+  'baby',
+  'wrench',
+  'leaf',
+  'globe',
+  'users',
+  'heart-handshake',
+  'calendar',
+  'plus',
+];
 const serveHref =
   'https://lapuertaabiertacentrocristiano.churchcenter.com/people/forms/999274';
+const detailHref = (slug: string) =>
+  locale === 'en' ? `/en/ministries/${slug}` : `/ministerios/${slug}`;
 ---
 
 <section class="py-20 bg-white" aria-labelledby="ministries-heading">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
     <h2 id="ministries-heading" class="text-3xl font-bold text-black mb-2">{t.ministries.title}</h2>
     <p class="text-xl text-[#252525]/80 mb-10">{t.ministries.subtitle}</p>
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10 text-left">
       {t.ministries.items.map((m, i) => (
-        <div class="p-8 bg-[#f9f9f9] rounded-xl shadow-xl border-t-4 border-[#f58712]/70">
-          <Icon name={icons[i]} size={36} class="mx-auto mb-3 text-[#f58712]" />
-          <h3 class="text-2xl font-bold text-black mb-1">{m.name}</h3>
-          <p class="text-[#252525]/80">{m.desc}</p>
-        </div>
+        <a href={detailHref(m.slug)} class="p-6 bg-[#f9f9f9] rounded-xl shadow-xl flex items-start gap-4 hover:shadow-2xl hover:-translate-y-1 transition-all text-left">
+          <Icon name={icons[i]} size={32} class="shrink-0 text-black" />
+          <div>
+            <h3 class="text-xl font-bold text-black mb-1">{m.name}</h3>
+            <p class="text-[#252525]/80 text-sm">{m.desc}</p>
+          </div>
+        </a>
       ))}
     </div>
-    <a href={serveHref} target="_blank" rel="noopener noreferrer" class="btn-primary inline-block">
-      {t.ministries.join}
-    </a>
+    <div class="text-center">
+      <a href={serveHref} target="_blank" rel="noopener noreferrer" class="btn-primary inline-block">
+        {t.ministries.join}
+      </a>
+    </div>
   </div>
 </section>

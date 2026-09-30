@@ -86,11 +86,43 @@ const en = requiredFile('en/index.html');
 check('index.html', es, 'Jeremías 29:11', 'ES verse reference');
 check('en/index.html', en, 'Jeremiah 29:11', 'EN verse reference');
 
-// Ministries section (per locale).
-const ministriesEs = ['Nuestros Ministerios', 'Alabanza', 'Niños', 'Jóvenes', 'Únete a un ministerio'];
-const ministriesEn = ['Our Ministries', 'Worship', 'Kids', 'Youth', 'Join a ministry'];
-for (const needle of ministriesEs) check('index.html', es, needle, `ES ministries: ${needle}`);
-for (const needle of ministriesEn) check('en/index.html', en, needle, `EN ministries: ${needle}`);
+// Ministry detail pages (ES + EN, slug pairs by index).
+const ministrySlugs = [
+  ['ujier', 'usher', 'Ujier', 'Usher'],
+  ['multimedia', 'multimedia', 'Multimedia', 'Multimedia'],
+  ['alabanza', 'worship', 'Alabanza', 'Worship'],
+  ['infantil', 'children', 'Infantil', 'Children'],
+  ['mantenimiento', 'maintenance', 'Mantenimiento', 'Maintenance'],
+  ['jardineria', 'gardening', 'Jardinería', 'Gardening'],
+  ['misiones', 'missions', 'Misiones', 'Missions'],
+  ['grupos-vida', 'life-groups', 'Grupos Vida', 'Life Groups'],
+  ['oracion', 'prayer', 'Oración', 'Prayer'],
+  ['eventos', 'events', 'Eventos', 'Events'],
+  ['otro', 'other', 'Otro', 'Other'],
+];
+for (const [esSlug, enSlug, esName, enName] of ministrySlugs) {
+  const esPage = requiredFile(`ministerios/${esSlug}/index.html`);
+  if (esPage) {
+    checkCount(`ministerios/${esSlug}`, esPage, '<h1', 1, 'exactly one h1');
+    check(`ministerios/${esSlug}`, esPage, esName, esName);
+    check(`ministerios/${esSlug}`, esPage, `/en/ministries/${enSlug}`, 'toggle to EN mirror');
+  }
+  const enPage = requiredFile(`en/ministries/${enSlug}/index.html`);
+  if (enPage) {
+    checkCount(`en/ministries/${enSlug}`, enPage, '<h1', 1, 'exactly one h1');
+    check(`en/ministries/${enSlug}`, enPage, enName, enName);
+    check(`en/ministries/${enSlug}`, enPage, `/ministerios/${esSlug}`, 'toggle to ES mirror');
+  }
+}
+// Homepage ministry cards link to detail pages.
+check('index.html', es, '/ministerios/ujier', 'ES card links to detail');
+check('en/index.html', en, '/en/ministries/usher', 'EN card links to detail');
+
+// Plan Your Visit section (per locale).
+const visitEs = ['Planifica Tu Visita', 'Acompáñanos el domingo', 'Avísanos que vienes'];
+const visitEn = ['Plan Your Visit', 'Join us Sunday', 'you&#39;re coming'];
+for (const needle of visitEs) check('index.html', es, needle, `ES visit: ${needle}`);
+for (const needle of visitEn) check('en/index.html', en, needle, `EN visit: ${needle}`);
 
 // 404 + SEO static files.
 const notFound = requiredFile('404.html');
@@ -98,6 +130,25 @@ check('404.html', notFound, 'Page not found', 'bilingual 404 copy');
 for (const f of ['robots.txt', 'sitemap.xml']) {
   const content = requiredFile(f);
   if (content) console.log(`OK   ${f} present (${content.length} bytes)`);
+}
+
+// Category pages (ES + EN mirrors).
+const categoryPages = {
+  'ministerios/index.html': ['Ministerios', 'Alabanza'],
+  'en/ministries/index.html': ['Ministries', 'Worship'],
+  'donacion/index.html': ['Donación', 'Donar en Línea'],
+  'en/donate/index.html': ['Give / Donate', 'Give Online'],
+  'nosotros/index.html': ['Nosotros', 'Biografía del pastor'],
+  'en/about/index.html': ['About Us', 'biography coming soon'],
+  'calendario/index.html': ['Calendario', 'Oración General'],
+  'en/calendar/index.html': ['Calendar', 'General Prayer'],
+};
+for (const [file, needles] of Object.entries(categoryPages)) {
+  const html = requiredFile(file);
+  if (html) {
+    checkCount(file, html, '<h1', 1, 'exactly one h1');
+    for (const needle of needles) check(file, html, needle, needle);
+  }
 }
 
 if (failures > 0) {

@@ -40,6 +40,31 @@ Scope: no new content, only fix blockers.
 - Hardening: EN locale now pure English (was mixed "Sunday / Domingo" mashups; unified phone format); fixed EN verse fallback (was misattributed paraphrase); all 20 external links audited for `target/rel`; footer `h4` → `h3` (clean h1–h3 hierarchy) — DONE
 - `verify.mjs` extended: exact h1 count, zero h4, 8 banned emojis per page, 5 ministries strings per locale — passing — DONE
 
+## Sprint 7 — Plan Your Visit — DONE 2026-09-21
+- New `PlanVisit.astro`: 3 numbered first-timer steps (Sunday service / find us / kids) with Lucide icons + CTA → First Time form 597514, wired between WelcomeGrid and MissionVision; `visit` i18n keys EN/ES (visit details are placeholders — TODO in code) — DONE
+- `verify.mjs`: 3 visit strings per locale (note: `'` renders as `&#39;` — check uses escaped form) — passing — DONE
+
+## Sprint 9 — Category pages (ministries/donate/about/calendar) — DONE 2026-09-21
+- 8 new pages, placeholders throughout: ES `/ministerios` `/donacion` `/nosotros` `/calendario` + EN `/en/ministries` `/en/donate` `/en/about` `/en/calendar`; shared `PageShell.astro` (head/SEO/canonical + skip link); pastor bio + photo and calendar events are samples (TODOs in code) — DONE
+- Header rewrite: localized internal nav (`SitePage` route table, per-page language toggle), external Give replaced by internal Donate page (funnels to Church Center giving), desktop Signups moved to mobile-only to fit — DONE
+- `verify.mjs` covers all 8 pages (h1 + key strings); sitemap expanded to 10 URLs with hreflang pairs — DONE
+
+## Sprint 10 — Full ministries list (11 placeholders) — DONE 2026-09-21
+- Expanded to Ujier/Multimedia/Alabanza/Infantil/Mantenimiento/Jardinería/Misiones/Grupos Vida/Oración/Eventos/Otro (+EN mirrors); 6 new Lucide icons (`video`, `wrench`, `leaf`, `globe`, `calendar`, `plus`) — 19 total; section redesigned to compact icon rows (11 cards need density) — DONE
+- List mirrors the serve-interest options — Church Center form 999274 should offer the same choices; names/descs are placeholders, confirm with church — DONE
+- Verify ministries strings updated; full gate green (30 icons/page) — DONE
+
+## Sprint 11 — Ministry detail pages (22) — DONE 2026-09-21
+- Dynamic routes `ministerios/[slug]` + `en/ministries/[slug]` via `getStaticPaths` (slugs stored per locale in i18n, paired by index); shared `MinistryDetail.astro` (hero, about, schedule/leader placeholders, join + back CTAs) — DONE
+- Ministry cards are now links to detail pages; Header/PageShell accept `toggleHref` override so detail toggle jumps to the same ministry in the other language — DONE
+- `verify.mjs` covers all 22 pages (h1, name, mirror-toggle) + card links; sitemap at 32 URLs; 153 checks passing, 33 pages total — DONE
+
+## Sprint 8 — Monochrome theme (black/white) — DONE 2026-09-21
+- Removed all orange: accents → black on light surfaces, white on dark (header/footer/hero/404); buttons → black/white; verse gradient → neutral gray; focus ring → black + white halo (reads on both) — DONE
+- Brand tokens (`#f58712` etc.) kept reserved in `global.css` `@theme` for the future theme — DONE
+- Verify: 0 errors, build + verify passing, no orange outside theme tokens — DONE
+- Follow-up: removed black accent borders from all cards (service times, visit steps, mission/vision, ministries, connect cards, map aside) — shadows carry the definition — DONE
+
 ## Sprint 5 — Lucide icon set — DONE 2026-09-16
 - Selected Lucide (ISC, https://lucide.dev) — has church-domain icons (`cross`, `heart-handshake`), matches outline aesthetic
 - New `src/components/Icon.astro`: 10 verified icons (`map-pin`, `phone`, `clock`, `youtube`, `facebook`, `cross`, `hand`, `heart-handshake`, `book-open`, `file-text`), path data copied verbatim from official `lucide-static`, allowlist-only + `aria-hidden`, zero client JS — DONE

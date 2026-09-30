@@ -1,0 +1,25 @@
+---
+import PageShell from '../components/PageShell.astro';
+import Icon from '../components/Icon.astro';
+import { getTranslations } from '../lib/i18n';
+
+const t = getTranslations('es');
+const giveHref = 'https://lapuertaabiertacentrocristiano.churchcenter.com/giving';
+---
+<PageShell locale="es" page="donate" title={t.pages.donate.title} description={t.pages.donate.subtitle}>
+  <section class="bg-black text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-20 text-center">
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">{t.pages.donate.title}</h1>
+      <p class="text-xl text-white/80 mb-8">{t.pages.donate.subtitle}</p>
+      <a href={giveHref} target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 !bg-white !text-black hover:!bg-neutral-200">
+        <Icon name="heart-handshake" size={20} />
+        {t.pages.donate.button}
+      </a>
+    </div>
+  </section>
+  <section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <p class="text-lg text-[#252525]">{t.pages.donate.text}</p>
+    </div>
+  </section>
+</PageShell>

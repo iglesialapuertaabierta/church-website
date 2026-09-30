@@ -1,7 +1,10 @@
 {
   "nav": {
     "home": "Home",
-    "give": "Give",
+    "ministries": "Ministries",
+    "donate": "Donate",
+    "about": "About Us",
+    "calendar": "Calendar",
     "groups": "Groups",
     "checkin": "Check-In",
     "signups": "Sign-Ups",
@@ -52,12 +55,38 @@
   },
   "ministries": {
     "title": "Our Ministries",
-    "subtitle": "Find your place to grow and serve",
+    "subtitle": "Select the ministry you'd like to serve in",
     "join": "Join a ministry",
+    "detail": {
+      "about": "About this ministry",
+      "schedule": "When we meet",
+      "scheduleText": "Schedule coming soon — join us Sundays at 10:00 AM.",
+      "leader": "Ministry leader",
+      "leaderText": "Leader information coming soon.",
+      "back": "All ministries"
+    },
     "items": [
-      { "name": "Worship", "desc": "Music and praise team" },
-      { "name": "Kids", "desc": "Children's ministry" },
-      { "name": "Youth", "desc": "Young people's ministry" }
+      { "slug": "usher", "name": "Usher", "desc": "Welcome and seat guests" },
+      { "slug": "multimedia", "name": "Multimedia", "desc": "Sound, slides and livestream" },
+      { "slug": "worship", "name": "Worship", "desc": "Music and praise team" },
+      { "slug": "children", "name": "Children", "desc": "Children's ministry" },
+      { "slug": "maintenance", "name": "Maintenance", "desc": "Building upkeep and repairs" },
+      { "slug": "gardening", "name": "Gardening", "desc": "Grounds and garden care" },
+      { "slug": "missions", "name": "Missions", "desc": "Local and global outreach" },
+      { "slug": "life-groups", "name": "Life Groups", "desc": "Small groups during the week" },
+      { "slug": "prayer", "name": "Prayer", "desc": "Intercession team" },
+      { "slug": "events", "name": "Events", "desc": "Setup and hospitality" },
+      { "slug": "other", "name": "Other", "desc": "Tell us where you'd like to help" }
+    ]
+  },
+  "visit": {
+    "title": "Plan Your Visit",
+    "subtitle": "First time? Here's what to expect",
+    "cta": "Let us know you're coming",
+    "steps": [
+      { "title": "Join us Sunday", "text": "Service starts at 10:00 AM — come a few minutes early for coffee" },
+      { "title": "Find us easily", "text": "280 N Mirage Ave, Lindsay CA — free parking on site" },
+      { "title": "Bring the kids", "text": "Children are welcome — ask about kids check-in when you arrive" }
     ]
   },
   "location": {
@@ -94,6 +123,36 @@
     "churchName": "La Puerta Abierta Centro Cristiano",
     "email": "contact@iglesialapuertaabierta.com",
     "phone": "(559) 306-2278"
+  },
+  "pages": {
+    "ministries": {
+      "title": "Ministries",
+      "subtitle": "Find your place to grow and serve (details coming soon)"
+    },
+    "donate": {
+      "title": "Give / Donate",
+      "subtitle": "Your generosity fuels the mission — thank you",
+      "text": "Online giving is handled securely through Church Center. Details and design coming soon.",
+      "button": "Give Online"
+    },
+    "about": {
+      "title": "About Us",
+      "subtitle": "Who we are",
+      "missionTitle": "Our Mission",
+      "pastorTitle": "Our Pastor",
+      "pastorName": "Pastor (name coming soon)",
+      "pastorBio": "Pastor's biography coming soon — placeholder for now."
+    },
+    "calendar": {
+      "title": "Calendar",
+      "subtitle": "Upcoming events (sample entries — real schedule coming soon)",
+      "signup": "Sign Up",
+      "events": [
+        { "date": "SUN 10:00 AM", "name": "Sunday Service", "desc": "Weekly general service" },
+        { "date": "TUE 7:00 PM", "name": "General Prayer", "desc": "Weekly prayer gathering" },
+        { "date": "WED 12:00 PM", "name": "Women's Prayer", "desc": "Weekly women's prayer" }
+      ]
+    }
   },
   "legal": {
     "terms": "Terms of Service",

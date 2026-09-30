@@ -1,7 +1,10 @@
 {
   "nav": {
     "home": "Inicio",
-    "give": "Dar",
+    "ministries": "Ministerios",
+    "donate": "Donación",
+    "about": "Nosotros",
+    "calendar": "Calendario",
     "groups": "Grupos",
     "checkin": "Check-In",
     "signups": "Inscripciones",
@@ -52,12 +55,38 @@
   },
   "ministries": {
     "title": "Nuestros Ministerios",
-    "subtitle": "Encuentra tu lugar para crecer y servir",
+    "subtitle": "Seleccione el ministerio que le interesaría servir",
     "join": "Únete a un ministerio",
+    "detail": {
+      "about": "Sobre este ministerio",
+      "schedule": "Cuándo nos reunimos",
+      "scheduleText": "Horario próximamente — acompáñanos los domingos a las 10:00 AM.",
+      "leader": "Líder del ministerio",
+      "leaderText": "Información del líder próximamente.",
+      "back": "Todos los ministerios"
+    },
     "items": [
-      { "name": "Alabanza", "desc": "Equipo de música y alabanza" },
-      { "name": "Niños", "desc": "Ministerio de niños" },
-      { "name": "Jóvenes", "desc": "Ministerio de jóvenes" }
+      { "slug": "ujier", "name": "Ujier", "desc": "Bienvenida y acomodo" },
+      { "slug": "multimedia", "name": "Multimedia", "desc": "Sonido, proyección y transmisión" },
+      { "slug": "alabanza", "name": "Alabanza", "desc": "Equipo de música y alabanza" },
+      { "slug": "infantil", "name": "Infantil", "desc": "Ministerio de niños" },
+      { "slug": "mantenimiento", "name": "Mantenimiento", "desc": "Cuidado y reparación del edificio" },
+      { "slug": "jardineria", "name": "Jardinería", "desc": "Cuidado de jardines" },
+      { "slug": "misiones", "name": "Misiones", "desc": "Alcance local y global" },
+      { "slug": "grupos-vida", "name": "Grupos Vida", "desc": "Grupos pequeños entre semana" },
+      { "slug": "oracion", "name": "Oración", "desc": "Equipo de intercesión" },
+      { "slug": "eventos", "name": "Eventos", "desc": "Montaje y hospitalidad" },
+      { "slug": "otro", "name": "Otro", "desc": "Cuéntanos dónde te gustaría ayudar" }
+    ]
+  },
+  "visit": {
+    "title": "Planifica Tu Visita",
+    "subtitle": "¿Primera vez? Esto es lo que puedes esperar",
+    "cta": "Avísanos que vienes",
+    "steps": [
+      { "title": "Acompáñanos el domingo", "text": "El servicio empieza a las 10:00 AM — llega unos minutos antes" },
+      { "title": "Encuéntranos fácil", "text": "280 N Mirage Ave, Lindsay CA — estacionamiento gratis" },
+      { "title": "Trae a los niños", "text": "Los niños son bienvenidos — pregunta por el registro al llegar" }
     ]
   },
   "location": {
@@ -94,6 +123,36 @@
     "churchName": "La Puerta Abierta Centro Cristiano",
     "email": "contact@iglesialapuertaabierta.com",
     "phone": "(559) 306-2278"
+  },
+  "pages": {
+    "ministries": {
+      "title": "Ministerios",
+      "subtitle": "Encuentra tu lugar para crecer y servir (detalles próximamente)"
+    },
+    "donate": {
+      "title": "Donación",
+      "subtitle": "Tu generosidad impulsa la misión — gracias",
+      "text": "Las donaciones en línea se manejan de forma segura por Church Center. Detalles y diseño próximamente.",
+      "button": "Donar en Línea"
+    },
+    "about": {
+      "title": "Nosotros",
+      "subtitle": "Quiénes somos",
+      "missionTitle": "Nuestra Misión",
+      "pastorTitle": "Nuestro Pastor",
+      "pastorName": "Pastor (nombre próximamente)",
+      "pastorBio": "Biografía del pastor próximamente — marcador por ahora."
+    },
+    "calendar": {
+      "title": "Calendario",
+      "subtitle": "Próximos eventos (ejemplos — horario real próximamente)",
+      "signup": "Inscribirse",
+      "events": [
+        { "date": "DOM 10:00 AM", "name": "Servicio Dominical", "desc": "Servicio general semanal" },
+        { "date": "MAR 7:00 PM", "name": "Oración General", "desc": "Reunión semanal de oración" },
+        { "date": "MIÉ 12:00 PM", "name": "Oración de Damas", "desc": "Oración semanal de damas" }
+      ]
+    }
   },
   "legal": {
     "terms": "Términos de Servicio",

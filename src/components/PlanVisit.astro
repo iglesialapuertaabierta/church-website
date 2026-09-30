@@ -1,0 +1,43 @@
+---
+import { getTranslations, type Locale } from '../lib/i18n';
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props as Props;
+const t = getTranslations(locale);
+
+// TODO: confirm visit details with the church (coffee, parking, check-in flow).
+// Icon order must match t.visit.steps order.
+const icons: IconName[] = ['clock', 'map-pin', 'baby'];
+const firstTimeHref =
+  'https://lapuertaabiertacentrocristiano.churchcenter.com/people/forms/597514';
+---
+
+<section class="py-20 bg-[#f3f3f3]" aria-labelledby="visit-heading">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-10">
+      <h2 id="visit-heading" class="text-3xl font-bold text-black mb-2">{t.visit.title}</h2>
+      <p class="text-xl text-[#252525]/80">{t.visit.subtitle}</p>
+    </div>
+    <ol class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10 list-none">
+      {t.visit.steps.map((s, i) => (
+        <li class="bg-white p-6 rounded-xl shadow-md">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-black text-white font-bold" aria-hidden="true">{i + 1}</span>
+            <Icon name={icons[i]} size={22} class="text-black" />
+          </div>
+          <h3 class="text-xl font-bold text-black mb-1">{s.title}</h3>
+          <p class="text-[#252525]/80 text-sm">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="text-center">
+      <a href={firstTimeHref} target="_blank" rel="noopener noreferrer" class="btn-primary inline-block">
+        {t.visit.cta}
+      </a>
+    </div>
+  </div>
+</section>

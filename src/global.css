@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 
 @theme {
+  /* Reserved for the future theme — site is monochrome (black/white) for now. */
   --color-brand-orange: #f58712;
   --color-brand-orange-light: #f9a44a;
   --color-brand-orange-dark: #d66f00;
@@ -11,15 +12,15 @@
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-/* Custom utility classes */
+/* Custom utility classes (monochrome until the theme lands) */
 .btn-primary {
-  @apply bg-brand-orange text-brand-black font-semibold px-6 py-3 rounded-lg 
-         hover:bg-brand-orange-dark transition-colors duration-200;
+  @apply bg-black text-white font-semibold px-6 py-3 rounded-lg
+         hover:bg-neutral-800 transition-colors duration-200;
 }
 
 .btn-outline {
-  @apply border-2 border-brand-orange text-brand-orange font-semibold px-6 py-3 
-         rounded-lg hover:bg-brand-orange hover:text-brand-black 
+  @apply border-2 border-black text-black font-semibold px-6 py-3
+         rounded-lg hover:bg-black hover:text-white
          transition-colors duration-200;
 }
 
@@ -28,10 +29,11 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Visible keyboard focus (a11y) */
+/* Visible keyboard focus (a11y) — black ring + white halo reads on light and dark */
 :where(a, button, summary):focus-visible {
-  outline: 3px solid #f58712;
+  outline: 3px solid #000;
   outline-offset: 2px;
+  box-shadow: 0 0 0 5px #fff;
   border-radius: 4px;
 }
 

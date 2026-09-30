@@ -4,6 +4,7 @@ import Header from './Header.astro';
 import Hero from './Hero.astro';
 import BibleVerseSection from './BibleVerseSection.astro';
 import WelcomeGrid from './WelcomeGrid.astro';
+import PlanVisit from './PlanVisit.astro';
 import MissionVision from './MissionVision.astro';
 import Ministries from './Ministries.astro';
 import ConnectCards from './ConnectCards.astro';
@@ -50,7 +51,7 @@ const title = `${t.footer.churchName} — ${t.welcome.title}`;
     <title>{title}</title>
   </head>
   <body>
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:bg-[#f58712] focus:text-black focus:px-4 focus:py-2 focus:rounded-lg">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:text-black focus:px-4 focus:py-2 focus:rounded-lg">
       {locale === 'en' ? 'Skip to content' : 'Saltar al contenido'}
     </a>
     <Header locale={locale} />
@@ -58,6 +59,7 @@ const title = `${t.footer.churchName} — ${t.welcome.title}`;
       <Hero locale={locale} />
       <BibleVerseSection locale={locale} />
       <WelcomeGrid locale={locale} />
+      <PlanVisit locale={locale} />
       <MissionVision locale={locale} />
       <Ministries locale={locale} />
       <ConnectCards locale={locale} />

@@ -1,6 +1,28 @@
 # Changelog
 
-## Unreleased (Sprint 6 hardening + ministries, 2026-09-16 — target: Stable)
+## Unreleased (Sprint 11 ministry pages, 2026-09-21)
+### Added
+- 22 ministry detail pages via dynamic routes + `MinistryDetail.astro`; `slug` + `detail` i18n keys; `toggleHref` override on Header/PageShell; sitemap hreflang pairs (32 URLs); verify coverage
+### Changed
+- Ministry cards link to detail pages
+### Notes
+- Detail content (schedule, leader) is placeholder.
+### Changed
+- Ministries expanded from 3 to 11 placeholder ministries; compact row layout; 6 new icons
+### Notes
+- Serve form 999274 should mirror these options.
+### Added
+- 8 category pages + `PageShell.astro`; `pages` i18n keys (EN/ES); sitemap hreflang pairs; verify coverage
+### Changed
+- Header: localized internal nav with per-page toggle; external Give → internal Donate page
+### Notes
+- Pastor bio/photo, calendar events, donation page design are placeholders.
+### Changed
+- Site is now black/white only: buttons, accents, hovers, verse gradient, focus ring; brand orange reserved in `@theme` for later
+### Added
+- `src/components/PlanVisit.astro` + `visit` i18n keys (EN/ES); verify covers 3 visit strings per locale
+### Notes
+- Visit details (coffee, parking, check-in flow) are placeholders — confirm with church.
 ### Added
 - `src/components/Ministries.astro` + `ministries` i18n keys (EN/ES); icons `music`, `baby`, `users` in `Icon.astro`
 ### Changed

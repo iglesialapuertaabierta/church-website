@@ -1,0 +1,24 @@
+---
+import MinistryDetail from '../../components/MinistryDetail.astro';
+import { getTranslations } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  const t = getTranslations('es');
+  return t.ministries.items.map((m, i) => ({
+    params: { slug: m.slug },
+    props: { index: i },
+  }));
+}
+
+const { index } = Astro.props as { index: number };
+const es = getTranslations('es');
+const en = getTranslations('en');
+const item = es.ministries.items[index];
+const alt = en.ministries.items[index];
+---
+<MinistryDetail
+  locale="es"
+  slug={item.slug}
+  altHref={`/en/ministries/${alt.slug}`}
+  backHref="/ministerios"
+/>
